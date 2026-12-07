@@ -1,5 +1,5 @@
 import openpyxl, json
-SRC = "/Users/luciano/Downloads/Plantilla de retorno (ROI) de una iniciativa de IA.xlsx"
+SRC = "plantillas/Plantilla de retorno (ROI) de una iniciativa de IA.xlsx"
 wb = openpyxl.load_workbook(SRC); ws = wb["Supuestos"]
 ws["B3"] = "Distribuidora Pehuen Insumos (caso ficticio, Anexo B). Cifras de volumen y error del enunciado; costos y porcentajes de mejora son supuestos de planificacion, a reemplazar con cotizaciones y la linea base real."
 ws["C6"] = "Asistente de ingreso de pedidos con IA (flujo con herramientas y aprobacion del digitador)"

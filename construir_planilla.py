@@ -1,7 +1,7 @@
 import json, copy, openpyxl
 from casos import CASOS
 from puntajes import puntaje
-SRC = "/Users/luciano/Downloads/Trabajo 2 - Plantilla de evaluacion (version TI).xlsx"
+SRC = "plantillas/Trabajo 2 - Plantilla de evaluacion (version TI).xlsx"
 wb = openpyxl.load_workbook(SRC)
 sc = wb["Supuestos_costo"]
 sc["C5"] = "Gemini 3.1 Flash-Lite (principal) con cascada a Gemini 3.5 Flash-Lite (respaldo ante cuota agotada)"
