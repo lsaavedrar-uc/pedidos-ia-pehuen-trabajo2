@@ -2,3 +2,7 @@ __pycache__/
 ~$*
 *.pyc
 .env
+latex/*.log
+latex/*.aux
+latex/*.toc
+latex/*.out

@@ -1,0 +1,104 @@
+\documentclass[11pt, a4paper]{article}   % Enunciado: A4, letra de 11 puntos
+
+% --- PAQUETES Y IDIOMA (misma base que el Trabajo 1) ---
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{libertinus}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{amsmath}
+% amssymb omitido: choca con libertinus-math en tectonic/XeTeX (no se usa)
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{csquotes}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{enumitem}
+\setlist{itemsep=1pt, topsep=2pt, leftmargin=1.2em}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, labelsep=period, skip=4pt}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc,fit,backgrounds}
+
+% --- MACROS PROPIAS ---
+\definecolor{ucazul}{HTML}{1F3A5F}
+\definecolor{ucclaro}{HTML}{3D7DDA}
+\definecolor{ucamarillo}{HTML}{FFD900}
+\definecolor{verde}{HTML}{3D9A52}
+\definecolor{rojo}{HTML}{C0392B}
+\newcommand{\recuadro}[1]{{\setlength{\fboxsep}{7pt}\noindent\fcolorbox{ucazul}{ucazul!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\kpi}[2]{\begin{minipage}[t]{0.235\linewidth}\centering{\Large\bfseries\color{ucazul}#1}\\[-1pt]{\scriptsize #2}\end{minipage}}
+
+\begin{document}
+
+% --- PORTADA ---
+\begin{titlepage}
+    \noindent
+    \begin{minipage}{0.2\textwidth}
+        \includegraphics[width=\linewidth]{logo_uc.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \small\textbf{PONTIFICIA UNIVERSIDAD CATÓLICA DE CHILE}\\
+        \textbf{ESCUELA DE INGENIERÍA}\\
+        \textbf{MAGÍSTER EN TECNOLOGÍAS DE INFORMACIÓN Y GESTIÓN}
+    \end{minipage}
+
+    \vspace{3.6cm}
+    \begin{center}
+        {\huge \textbf{Ciencia de Datos y sus Aplicaciones}\\}
+        \vspace{0.5cm}
+        {\Large \textbf{Trabajo 2 - IA generativa y agentes}\\}
+        {\Large \textbf{Asistente de ingreso de pedidos}\\}
+        {\Large \textbf{para Distribuidora Pehuén Insumos}\\}
+        \vspace{0.8cm}
+        {\large \textbf{Versión TI}\\}
+        \vspace{0.3cm}
+        {\large Grupo ocho\\}
+        \vspace{0.3cm}
+        {\textbf{7 de diciembre de 2026}\\}
+        \vspace{0.6cm}
+        {\small Caso de respaldo: Distribuidora Pehuén Insumos (ficticia), Anexo B del enunciado\\}
+        {\small Código y datos: \url{https://github.com/lsaavedrar-uc/pedidos-ia-pehuen-trabajo2}\\}
+        {\small Planilla: \texttt{grupo\_8\_trabajo2\_evaluacion.xlsx} (incluye las hojas de retorno)}
+    \end{center}
+
+    \vfill
+
+    \begin{flushright}
+        \textbf{Alumnos:}\\
+        Cristian Steve Cabrera Sánchez \\[0.2cm]
+        Eduardo Andrés Guzmán Gómez \\[0.2cm]
+        Luciano Alberto Saavedra Reyes \\[0.2cm]
+        Ricardo Atiliano Rodríguez Muñoz \\[0.2cm]
+        \textbf{Profesor:}\\
+        Cristián Rodríguez Arenas \\[0.5cm]
+    \end{flushright}
+\end{titlepage}
+
+% --- NUMERACIÓN ROMANA PARA ÍNDICE ---
+\pagenumbering{roman}
+\clearpage
+\renewcommand{\contentsname}{ÍNDICE DE CONTENIDOS}
+\tableofcontents
+\clearpage
+
+% --- CONTENIDO PRINCIPAL ---
+% Documento: máx. 6 págs. (A4, 11 pt); anexo de evidencia: máx. 3 págs.
+\pagenumbering{arabic}
+
+\input{content}
+
+\end{document}

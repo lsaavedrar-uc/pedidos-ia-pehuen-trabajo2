@@ -12,7 +12,8 @@ Prototipo de un asistente con herramientas para Distribuidora Pehuén Insumos (c
 - `prompts.py`: instrucciones v1 a v4. `casos.py`: 20 casos con resultado esperado, definidos antes de ejecutar.
 - `correr.py`: ejecuta los 20 casos (`python correr.py v1|v2|v3|v4`) y guarda `resultados_*.json`.
 - `puntajes.py`: puntaje manual de cada caso. `roi_calc.py`: cálculo del retorno.
-- `construir_*.py`, `visor.py`, `graficos.py`, `fusionar_planillas.py`: generan planillas, capturas y PDF.
+- `latex/`: documento en LaTeX con la plantilla del Trabajo 1 (`main.tex`, `content.tex`). `construir_latex.py` genera `content.tex` desde los resultados y compila con `tectonic`.
+- `construir_planilla.py`, `construir_roi.py`, `fusionar_planillas.py`, `visor.py`, `graficos.py`: generan planillas, gráficos y capturas.
 
 ## Cómo correrlo
 ```
