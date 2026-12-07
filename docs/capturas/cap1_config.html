@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><style>body{font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;background:#eef1f5;color:#1b2430}
+.w{width:880px;margin:0 auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;background:#123a78;color:#fff;padding:10px 16px;border-radius:10px 10px 0 0}
+.top b{font-size:15px}.tag{background:#ffd900;color:#123a78;border-radius:12px;padding:2px 10px;font-weight:700;font-size:12px}
+.box{background:#fff;padding:14px 16px;border:1px solid #d5dbe3;border-top:0}.msg{border-radius:12px;padding:9px 13px;margin:8px 0;max-width:78%;white-space:pre-wrap}
+.cli{background:#dcf8c6;margin-left:auto}.bot{background:#fff;border:1px solid #d5dbe3}.meta{font-size:11px;color:#667;margin:2px 4px}
+.tool{font:12px ui-monospace,Menlo,monospace;background:#f4f6f8;border-left:4px solid #123a78;padding:6px 10px;margin:5px 0;border-radius:4px;overflow-wrap:anywhere}
+.tool i{color:#9a3b00;font-style:normal;font-weight:700}.card{border:2px solid #123a78;border-radius:10px;padding:10px 12px;margin:8px 0;background:#f3f6fd}
+.card table{border-collapse:collapse;width:100%;font-size:12.5px}.card td,.card th{padding:3px 6px;border-bottom:1px solid #e1e6ec;text-align:left}.card td.r,.card th.r{text-align:right}
+.st{display:inline-block;border-radius:10px;padding:1px 9px;font-size:11.5px;font-weight:700}.ok{background:#d9f2e3;color:#115c33}.ret{background:#fde2e2;color:#8a1c1c}.der{background:#fff1cc;color:#7a5200}
+.foot{background:#fff;border:1px solid #d5dbe3;border-top:0;border-radius:0 0 10px 10px;padding:8px 16px;font-size:12px;color:#445}
+h3{margin:12px 0 4px;font-size:13px;color:#123a78;text-transform:uppercase;letter-spacing:.04em}pre{white-space:pre-wrap;font:12px/1.4 ui-monospace,Menlo,monospace;background:#f4f6f8;padding:8px 10px;border-radius:6px;margin:4px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}</style><div class="w"><div class="top"><b>Configuracion del sistema (version final v4)</b><span class="tag">config</span></div><div class="box">
+<h3>Modelo y flujo</h3><pre>Gemini 3.1 Flash-Lite (principal) con cascada a Gemini 3.5 Flash-Lite si hay cuota agotada o error 5xx/404.
+Flujo acotado: maximo 6 vueltas. temperature 0. El modelo propone; el codigo calcula; un digitador aprueba (autonomia nivel 2).</pre>
+<h3>Herramientas (4)</h3><pre>buscar_productos(textos[])        -> catalogo (34 productos), precio neto, stock, presentacion habitual
+ver_cliente()                       -> solo el cliente del canal: sedes, RUT, credito, codigos propios, ultimos pedidos
+crear_borrador_pedido(lineas, sede, notas) -> calcula totales, cargo de despacho ($5.990 bajo $60.000), credito, stock
+derivar_a_humano(area, motivo, resumen)     -> ventas | cobranza | postventa | digitacion</pre>
+<h3>Fuentes</h3><pre>catalogo (datos.py) · clientes e historial (datos.py) · reglas comerciales (reglas_comerciales.md, 12 reglas)
+calendario de despacho con feriados (calculado por el codigo y entregado en el encabezado)</pre>
+<h3>Instrucciones (extracto del prompt de sistema)</h3><pre>Eres el asistente de ingreso de pedidos de Distribuidora Pehuen Insumos. Los clientes escriben por correo o WhatsApp. El cliente ya viene identificado por el canal (encabezado entre corchetes). Responde en espanol neutro, breve y amable.
+
+PROCESO (siempre en este orden):
+1. Entiende que pide el cliente. Un solo mensaje puede traer varios productos.
+2. Busca TODOS los productos en UNA sola llamada a buscar_productos (lista de textos). Usa ver_cliente cuando el mensaje se refiera al historial (&quot;lo mismo&quot;, &quot;de siempre&quot;), a codigos propios, a sedes, a credito o a la factura.
+3. Si el pedido esta completo, llama a crear_borrador_pedido. El codigo calcula totales, cargo de despacho y credito; tu nunca calculas ni inventas precios.
+4. Responde al cliente con el resumen: lineas, total, cargo de despacho si hay, sede, la fecha de despacho estandar que trae el encabezado (nunca calcules fechas tu) y que un digitador lo aprobara.
+
+DERIVACION (obligatoria):
+- Cada vez que digas que derivas o que un ejecutivo vera algo, DEBES llamar a derivar_a_humano en ese mismo turno. Nunca preguntes &quot;quieres que derive?&quot;: deriva y avisalo. Areas: ventas (descuentos, condiciones, productos que no estan en el catalogo), cobranza (deuda o credito), postventa ...</pre></div><div class="foot">Codigo completo en el repositorio del trabajo (enlace en la portada).</div></div>

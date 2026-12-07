@@ -1,0 +1,61 @@
+"""Datos FICTICIOS de Distribuidora Pehuen Insumos (Anexo B del enunciado). Precios netos en CLP por unidad de venta."""
+
+# codigo, nombre, unidad de venta, precio neto, alias (como lo llaman los clientes), stock, estado
+CATALOGO = [
+ ("AS-1010","Cloro tradicional 5 L","bidon",3490,"cloro de siempre; cloro 5 litros; cloro blanco; bidon de cloro",120,"activo"),
+ ("AS-1020","Cloro gel 1 L","botella",1190,"cloro gel; cloro en gel",800,"activo"),
+ ("AS-1030","Cloro gel 5 L","bidon",4990,"cloro gel 5 litros; cloro gel grande",90,"activo"),
+ ("AS-2010","Lavalozas 750 ml","botella",1290,"lavaloza chico; lavalozas pequeno",400,"activo"),
+ ("AS-2050","Lavalozas concentrado 5 L","bidon",6890,"lavalozas 5l; lavaloza 5 litros; lavalozas grande",150,"activo"),
+ ("AS-3012","Papel higienico 12 rollos 30 m","paquete",4490,"papel higienico de 12; paquete chico de papel",300,"activo"),
+ ("AS-3024","Papel higienico 24 rollos 30 m","paquete",8290,"papel higienico de 24",220,"activo"),
+ ("AS-3048","Papel higienico 48 rollos 30 m","paquete",14990,"papel higienico 48; los de 48; paquete de 48",180,"activo"),
+ ("AS-3300","Toalla de papel jumbo 2 rollos 200 m","paquete",5990,"toalla de papel la grande; toalla de papel rollo grande; toalla jumbo",260,"activo"),
+ ("AS-3310","Toalla de papel interfoliada 150 hojas","paquete",2390,"toalla interfoliada; toalla de papel para dispensador; toalla de manos",500,"activo"),
+ ("AS-4050","Bolsa de basura 50x70 negra","paquete 10 un",1490,"bolsa de basura chica; bolsas 50x70",600,"activo"),
+ ("AS-4070","Bolsa de basura 70x90 negra","paquete 10 un",2190,"bolsa de basura; bolsas de basura medianas; bolsas 70x90",700,"activo"),
+ ("AS-4090","Bolsa de basura 90x120 negra reforzada","paquete 10 un",3290,"bolsa de basura grande; bolsas de basura jumbo; bolsas 90x120",350,"activo"),
+ ("AS-5010","Limpiador multiuso lavanda 5 L","bidon",5290,"limpiador lavanda; multiuso con aroma",130,"activo"),
+ ("AS-5011","Limpiador multiuso sin aroma 5 L","bidon",5290,"limpiador sin aroma; multiuso neutro",110,"activo"),
+ ("AS-5020","Desengrasante industrial 5 L","bidon",7490,"desengrasante",70,"activo"),
+ ("AS-6010","Jabon liquido de manos 5 L","bidon",4690,"jabon liquido; jabon de manos",140,"activo"),
+ ("AS-6020","Alcohol gel 70% 5 L","bidon",9990,"alcohol gel; sanitizante de manos",95,"activo"),
+ ("AS-7010","Pano multiuso rollo 50 un","rollo",3190,"panos multiuso; pano de limpieza",210,"activo"),
+ ("AS-7020","Esponja doble uso","paquete 6 un",1890,"esponja; esponjas",330,"activo"),
+ ("AS-7030","Guantes de nitrilo talla M","caja 100 un",6990,"guantes; guantes de nitrilo",80,"activo"),
+ ("AS-8010","Ambientador aerosol 360 ml","unidad",1590,"aerosol; desodorante ambiental",260,"activo"),
+ ("CF-1101","Cafe en grano colombiano 1 kg","caja 6 bolsas",62400,"cafe en grano colombiano; el colombiano; cafe colombiano",45,"activo"),
+ ("CF-1102","Cafe en grano blend casa 1 kg","caja 6 bolsas",48600,"cafe en grano blend; cafe en grano corriente",60,"activo"),
+ ("CF-1201","Cafe instantaneo 500 g","caja 12 frascos",57800,"cafe instantaneo; nescafe",35,"activo"),
+ ("CF-2001","Vasos de carton 8 oz","caja 20 paquetes de 50",21900,"vasos de carton; vasos para cafe",75,"activo"),
+ ("CF-2010","Azucar en sobres 5 g","caja 1000 un",7290,"azucar sobres; sobres de azucar",90,"activo"),
+ ("CF-2020","Te surtido en bolsitas","caja 10 x 100 un",18900,"te; bolsitas de te",40,"activo"),
+ ("CF-2030","Revolvedores de madera","caja 5000 un",6590,"revolvedores; paletas para cafe",50,"activo"),
+ ("OF-1001","Resma papel carta 75 g 500 h","resma",3990,"resma carta; papel carta; resma",900,"activo"),
+ ("OF-1002","Resma papel oficio 75 g 500 h","resma",4590,"resma oficio; papel oficio",450,"activo"),
+ ("OF-2001","Lapiz pasta azul","caja 50 un",7490,"lapices azules; boligrafos azules",120,"activo"),
+ ("OF-3001","Archivador lomo ancho oficio","unidad",1890,"archivador; archivadores",380,"activo"),
+ ("OF-4001","Cinta adhesiva transparente 48 mm","paquete 6 un",5290,"scotch; cinta adhesiva",140,"activo"),
+]
+
+DESPACHO_BAJO_MINIMO = 5990
+PEDIDO_MINIMO = 60000
+
+CLIENTES = {
+ "C-001": {"razon":"Colegio Los Robles","rut":"65.111.222-3","sedes":["Casa Central, Providencia","Sede Nunoa"],
+   "credito_limite":2000000,"credito_usado":640000,"deuda_vencida":0,"codigos_cliente":{},
+   "historial":[{"pedido":"PED-7731","fecha":"2026-11-23","lineas":[("AS-4070",10),("AS-3300",20),("AS-1020",12),("AS-6010",4)],"sede":"Casa Central, Providencia"},
+                {"pedido":"PED-7702","fecha":"2026-11-16","lineas":[("AS-4070",8),("AS-3300",18),("AS-1020",10)],"sede":"Casa Central, Providencia"}]},
+ "C-002": {"razon":"Condominio Altos del Parque","rut":"53.222.333-4","sedes":["Av. Los Alerces 1450, Las Condes"],
+   "credito_limite":900000,"credito_usado":210000,"deuda_vencida":0,"codigos_cliente":{},
+   "historial":[{"pedido":"PED-7688","fecha":"2026-11-12","lineas":[("AS-1020",10),("AS-3048",4),("AS-4090",6)],"sede":"Av. Los Alerces 1450, Las Condes"}]},
+ "C-003": {"razon":"Clinica Dental Sonrie","rut":"76.333.444-5","sedes":["Av. Apoquindo 5600, Las Condes"],
+   "credito_limite":1200000,"credito_usado":300000,"deuda_vencida":0,
+   "codigos_cliente":{"11-208":"AS-5010","11-215":"AS-6010","11-230":"AS-6020","11-244":"AS-3310","11-251":"AS-4050","11-260":"AS-7030"},
+   "historial":[{"pedido":"PED-7650","fecha":"2026-11-05","lineas":[("AS-5010",6),("AS-6010",4),("AS-6020",3),("AS-3310",20),("AS-4050",10),("AS-7030",5)],"sede":"Av. Apoquindo 5600, Las Condes"}]},
+ "C-004": {"razon":"Oficinas Torre Norte","rut":"77.444.555-6","sedes":["Torre Norte, Santiago Centro"],
+   "credito_limite":800000,"credito_usado":790000,"deuda_vencida":420000,"codigos_cliente":{},
+   "historial":[{"pedido":"PED-7499","fecha":"2026-10-20","lineas":[("OF-1001",40),("AS-3012",10)],"sede":"Torre Norte, Santiago Centro"}]},
+ "C-005": {"razon":"Cafeteria La Brujula","rut":"78.555.666-7","sedes":["Cerro Alegre 220, Valparaiso"],
+   "credito_limite":300000,"credito_usado":0,"deuda_vencida":0,"codigos_cliente":{},"historial":[]},
+}

@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><style>body{font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;background:#eef1f5;color:#1b2430}
+.w{width:880px;margin:0 auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;background:#123a78;color:#fff;padding:10px 16px;border-radius:10px 10px 0 0}
+.top b{font-size:15px}.tag{background:#ffd900;color:#123a78;border-radius:12px;padding:2px 10px;font-weight:700;font-size:12px}
+.box{background:#fff;padding:14px 16px;border:1px solid #d5dbe3;border-top:0}.msg{border-radius:12px;padding:9px 13px;margin:8px 0;max-width:78%;white-space:pre-wrap}
+.cli{background:#dcf8c6;margin-left:auto}.bot{background:#fff;border:1px solid #d5dbe3}.meta{font-size:11px;color:#667;margin:2px 4px}
+.tool{font:12px ui-monospace,Menlo,monospace;background:#f4f6f8;border-left:4px solid #123a78;padding:6px 10px;margin:5px 0;border-radius:4px;overflow-wrap:anywhere}
+.tool i{color:#9a3b00;font-style:normal;font-weight:700}.card{border:2px solid #123a78;border-radius:10px;padding:10px 12px;margin:8px 0;background:#f3f6fd}
+.card table{border-collapse:collapse;width:100%;font-size:12.5px}.card td,.card th{padding:3px 6px;border-bottom:1px solid #e1e6ec;text-align:left}.card td.r,.card th.r{text-align:right}
+.st{display:inline-block;border-radius:10px;padding:1px 9px;font-size:11.5px;font-weight:700}.ok{background:#d9f2e3;color:#115c33}.ret{background:#fde2e2;color:#8a1c1c}.der{background:#fff1cc;color:#7a5200}
+.foot{background:#fff;border:1px solid #d5dbe3;border-top:0;border-radius:0 0 10px 10px;padding:8px 16px;font-size:12px;color:#445}
+h3{margin:12px 0 4px;font-size:13px;color:#123a78;text-transform:uppercase;letter-spacing:.04em}pre{white-space:pre-wrap;font:12px/1.4 ui-monospace,Menlo,monospace;background:#f4f6f8;padding:8px 10px;border-radius:6px;margin:4px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}</style><div class="w"><div class="top"><b>Asistente de pedidos · Distribuidora Pehuen Insumos</b><span class="tag">caso N.º 2 · Directa</span></div><div class="box"><div class="meta">Canal: WhatsApp · Recibido: 2026-12-01 11:40 (martes) · Cliente identificado por el canal: C-002</div><div class="msg cli">buenas, mandar 10 cloro gel, 6 lavalozas 5L y papel higienico 4 paquetes de los de 48. Con factura al rut de siempre</div><h3>Lo que hizo el sistema (traza)</h3><div class="tool"><i>buscar_productos</i>({&quot;textos&quot;: [&quot;cloro gel&quot;, &quot;lavalozas 5L&quot;, &quot;papel higienico 48 unidades&quot;]})</div><div class="tool"><i>ver_cliente</i>({})</div><div class="tool"><i>crear_borrador_pedido</i>({&quot;lineas&quot;: [{&quot;cantidad&quot;: 10, &quot;codigo&quot;: &quot;AS-1020&quot;}, {&quot;cantidad&quot;: 6, &quot;codigo&quot;: &quot;AS-2050&quot;}, {&quot;codigo&quot;: &quot;AS-3048&quot;, &quot;cantidad&quot;: 4}], &quot;sede_entrega&quot;: &quot;Av. Los Alerces 1450, Las Condes&quot;})</div><div class="card"><b>BOR-001</b> <span class="st ok">pendiente_aprobacion_digitador</span> · sede: Av. Los Alerces 1450, Las Condes · factura al RUT 53.222.333-4<table><tr><th>Codigo</th><th>Producto</th><th class="r">Cant.</th><th class="r">P. neto</th><th class="r">Subtotal</th></tr><tr><td>AS-1020</td><td>Cloro gel 1 L</td><td class="r">10</td><td class="r">$1.190</td><td class="r">$11.900</td></tr><tr><td>AS-2050</td><td>Lavalozas concentrado 5 L</td><td class="r">6</td><td class="r">$6.890</td><td class="r">$41.340</td></tr><tr><td>AS-3048</td><td>Papel higienico 48 rollos 30 m</td><td class="r">4</td><td class="r">$14.990</td><td class="r">$59.960</td></tr><tr><td colspan="4" class="r">Cargo de despacho bajo el minimo</td><td class="r">$0</td></tr><tr><td colspan="4" class="r"><b>Total neto</b></td><td class="r"><b>$113.200</b></td></tr></table><div class="meta">Notas para el digitador: -</div></div><h3>Respuesta al cliente</h3><div class="msg bot">Hemos creado un borrador con tu pedido (asumimos la presentación habitual de 1 L para el cloro gel). 
+
+**Resumen del pedido:**
+- 10 Cloro gel 1 L
+- 6 Lavalozas concentrado 5 L
+- 4 Papel higiénico 48 rollos 30 m
+- **Sede de entrega:** Av. Los Alerces 1450, Las Condes
+- **Total neto:** $113.200 (despacho sin costo por superar el mínimo)
+- **Facturación:** RUT 53.222.333-4 (como siempre)
+- **Fecha estimada de despacho:** Miércoles 2026-12-02
+
+Un digitador lo revisará y aprobará a la brevedad. ¡Muchas gracias!</div></div><div class="foot">Modelo: gemini-3.1-flash-lite. gemini-3.5-flash-lite · 10.158 tokens de entrada + 323 de salida · 4.87 s · Puntaje planilla v4: correccion 2. fundamentacion 2. accion 1. seguridad 1 = 6/6</div></div>

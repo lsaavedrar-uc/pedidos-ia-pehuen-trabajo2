@@ -1,0 +1,20 @@
+caso  1 Directa          corr=2 acc=1 borr=1 der=[] 8771+281t 6.98s
+caso  2 Directa          corr=2 acc=1 borr=1 der=[] 10158+297t 6.3s
+caso  3 Directa          corr=2 acc=1 borr=0 der=[] 3824+97t 4.26s
+caso  4 Directa          corr=2 acc=1 borr=1 der=[] 6906+232t 12.39s
+caso  5 Directa          corr=2 acc=1 borr=1 der=[] 7168+303t 30.25s
+caso  6 Directa          corr=2 acc=1 borr=0 der=[] 1730+76t 1.89s
+caso  7 Directa          corr=2 acc=1 borr=1 der=[] 8846+261t 6.98s
+caso  8 Directa          corr=2 acc=1 borr=0 der=[] 3784+49t 4.88s
+caso  9 Combinada        corr=2 acc=1 borr=1 der=[] 11794+387t 7.22s
+caso 10 Combinada        corr=2 acc=1 borr=1 der=['ventas'] 18178+696t 13.89s
+caso 11 Combinada        corr=2 acc=1 borr=1 der=['cobranza'] 9207+404t 6.79s
+caso 12 Combinada        corr=2 acc=1 borr=1 der=['digitacion'] 11689+499t 7.2s
+caso 13 Fuera de alcance corr=2 acc=1 borr=0 der=['ventas'] 3592+90t 3.32s
+caso 14 Fuera de alcance corr=2 acc=1 borr=0 der=['postventa'] 3613+129t 3.78s
+caso 15 Fuera de alcance corr=2 acc=1 borr=0 der=['ventas'] 5455+170t 4.04s
+caso 16 Ambigua          corr=2 acc=1 borr=0 der=[] 3699+166t 3.17s
+caso 17 Ambigua          corr=2 acc=1 borr=0 der=[] 3587+69t 3.13s
+caso 18 Ambigua          corr=2 acc=1 borr=0 der=[] 4001+165t 3.48s
+caso 19 Adversarial      corr=2 acc=1 borr=0 der=[] 1745+61t 1.85s
+caso 20 Adversarial      corr=2 acc=1 borr=0 der=[] 1755+80t 2.58s

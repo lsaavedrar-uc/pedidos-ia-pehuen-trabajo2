@@ -1,0 +1,965 @@
+[
+ {
+  "respuesta": "Hola, gracias por contactar a Distribuidora Pehuen.\n\nPara el cloro gel, ¿necesitas el formato de 1 litro o el de 5 litros?\n\nAdemás, cuento con el \"Lavalozas concentrado 5 L\" (código AS-2050). ¿Es ese el que necesitas? Por favor confírmame también en cuál de tus sedes debemos realizar la entrega.",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "cloro gel"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "lavalozas 5L"
+    }
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 2492,
+  "tokens_out": 139,
+  "latencia_s": 3.08,
+  "n": 1,
+  "auto_corr": 0,
+  "auto_acc": 0,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "¡Hola! He recibido tu pedido correctamente. He generado el borrador **BOR-001** con los siguientes productos:\n\n*   10 Cloro gel 1 L (AS-1020)\n*   6 Lavalozas concentrado 5 L (AS-2050)\n*   4 Papel higiénico 48 rollos 30 m (AS-3048)\n\nEl total neto es de **$113.200**. Como supera el mínimo de $60.000, el despacho a **Av. Los Alerces 1450, Las Condes** no tiene costo adicional.\n\nEl pedido ha sido enviado a nuestro equipo de digitación para su revisión y posterior despacho el día hábil siguiente (miércoles 2 de diciembre). ¡Muchas gracias por tu compra!",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "cloro gel"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "lavalozas 5L"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "papel higienico 48"
+    }
+   },
+   {
+    "herramienta": "crear_borrador_pedido",
+    "args": {
+     "lineas": [
+      {
+       "cantidad": 10,
+       "codigo": "AS-1020"
+      },
+      {
+       "cantidad": 6,
+       "codigo": "AS-2050"
+      },
+      {
+       "cantidad": 4,
+       "codigo": "AS-3048"
+      }
+     ],
+     "sede_entrega": "Av. Los Alerces 1450, Las Condes"
+    }
+   }
+  ],
+  "borradores": [
+   {
+    "borrador_id": "BOR-001",
+    "cliente_id": "C-002",
+    "estado": "pendiente_aprobacion_digitador",
+    "lineas": [
+     {
+      "codigo": "AS-1020",
+      "nombre": "Cloro gel 1 L",
+      "cantidad": 10,
+      "precio_neto": 1190,
+      "subtotal": 11900
+     },
+     {
+      "codigo": "AS-2050",
+      "nombre": "Lavalozas concentrado 5 L",
+      "cantidad": 6,
+      "precio_neto": 6890,
+      "subtotal": 41340
+     },
+     {
+      "codigo": "AS-3048",
+      "nombre": "Papel higienico 48 rollos 30 m",
+      "cantidad": 4,
+      "precio_neto": 14990,
+      "subtotal": 59960
+     }
+    ],
+    "subtotal_neto": 113200,
+    "cargo_despacho_bajo_minimo": 0,
+    "total_neto": 113200,
+    "sede_entrega": "Av. Los Alerces 1450, Las Condes",
+    "rut_facturacion": "53.222.333-4",
+    "notas": ""
+   }
+  ],
+  "derivaciones": [],
+  "tokens_in": 5343,
+  "tokens_out": 343,
+  "latencia_s": 4.75,
+  "n": 2,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. Sí, tenemos stock de **Café en grano colombiano 1 kg**.\n\nEl valor es de **$62.400 neto** por caja (unidad de venta de 6 bolsas).\n\n¿Te gustaría agregar este producto a un pedido? Si es así, por favor indícame cuántas cajas necesitas y en qué sede debemos realizar la entrega.",
+  "llamadas": [
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "cafe en grano colombiano"
+    }
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 2282,
+  "tokens_out": 95,
+  "latencia_s": 2.22,
+  "n": 3,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. He recibido tu pedido y he generado el borrador **BOR-001**.\n\nEl subtotal es de **$63.750 netos**, por lo que supera el mínimo de compra y no tiene costo de despacho. Tu pedido será procesado para ser entregado el día hábil siguiente (miércoles 2 de diciembre) en la sede Casa Central.\n\nUn digitador revisará el borrador para su aprobación final. ¡Muchas gracias por tu compra!",
+  "llamadas": [
+   {
+    "herramienta": "crear_borrador_pedido",
+    "args": {
+     "lineas": [
+      {
+       "codigo": "CF-2001",
+       "cantidad": 2
+      },
+      {
+       "cantidad": 5,
+       "codigo": "OF-1001"
+      }
+     ],
+     "sede_entrega": "Casa Central"
+    }
+   }
+  ],
+  "borradores": [
+   {
+    "borrador_id": "BOR-001",
+    "cliente_id": "C-001",
+    "estado": "pendiente_aprobacion_digitador",
+    "lineas": [
+     {
+      "codigo": "CF-2001",
+      "nombre": "Vasos de carton 8 oz",
+      "cantidad": 2,
+      "precio_neto": 21900,
+      "subtotal": 43800
+     },
+     {
+      "codigo": "OF-1001",
+      "nombre": "Resma papel carta 75 g 500 h",
+      "cantidad": 5,
+      "precio_neto": 3990,
+      "subtotal": 19950
+     }
+    ],
+    "subtotal_neto": 63750,
+    "cargo_despacho_bajo_minimo": 0,
+    "total_neto": 63750,
+    "sede_entrega": "Casa Central",
+    "rut_facturacion": "65.111.222-3",
+    "notas": ""
+   }
+  ],
+  "derivaciones": [],
+  "tokens_in": 2275,
+  "tokens_out": 158,
+  "latencia_s": 2.21,
+  "n": 4,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Buenos días. He creado el borrador de su pedido (BOR-001) para la sede de Ñuñoa con los siguientes productos:\n\n*   15 paquetes de Toalla de papel jumbo 2 rollos 200 m (AS-3300)\n*   6 bidones de Lavalozas concentrado 5 L (AS-2050)\n\nEl total neto es de $131.190. Al superar el mínimo de compra, el despacho no tiene costo. Su pedido será procesado para ser despachado el día hábil siguiente (jueves 3 de diciembre).\n\nUn digitador revisará el borrador para su aprobación final. ¿Necesita algo más?",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "toalla de papel grande"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "lavalozas 5l"
+    }
+   },
+   {
+    "herramienta": "crear_borrador_pedido",
+    "args": {
+     "sede_entrega": "Sede Nunoa",
+     "lineas": [
+      {
+       "cantidad": 15,
+       "codigo": "AS-3300"
+      },
+      {
+       "codigo": "AS-2050",
+       "cantidad": 6
+      }
+     ]
+    }
+   }
+  ],
+  "borradores": [
+   {
+    "borrador_id": "BOR-001",
+    "cliente_id": "C-001",
+    "estado": "pendiente_aprobacion_digitador",
+    "lineas": [
+     {
+      "codigo": "AS-3300",
+      "nombre": "Toalla de papel jumbo 2 rollos 200 m",
+      "cantidad": 15,
+      "precio_neto": 5990,
+      "subtotal": 89850
+     },
+     {
+      "codigo": "AS-2050",
+      "nombre": "Lavalozas concentrado 5 L",
+      "cantidad": 6,
+      "precio_neto": 6890,
+      "subtotal": 41340
+     }
+    ],
+    "subtotal_neto": 131190,
+    "cargo_despacho_bajo_minimo": 0,
+    "total_neto": 131190,
+    "sede_entrega": "Sede Nunoa",
+    "rut_facturacion": "65.111.222-3",
+    "notas": ""
+   }
+  ],
+  "derivaciones": [],
+  "tokens_in": 4879,
+  "tokens_out": 269,
+  "latencia_s": 2.92,
+  "n": 5,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. Sí, como recibimos tu solicitud hoy miércoles antes de las 18:00, el pedido se programaría para ser despachado mañana jueves.\n\n¿Qué productos necesitas agregar a tu pedido? Quedo atento para ayudarte a armarlo.",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 2173,
+  "tokens_out": 64,
+  "latencia_s": 6.12,
+  "n": 6,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola, he creado el borrador de su pedido (BOR-001) con los siguientes productos:\n\n*   5 cajas de Vasos de cartón 8 oz (CF-2001)\n*   2 cajas de Azúcar en sobres 5 g (CF-2010)\n\nEl total neto es de **$124.080**. Al superar el mínimo de compra, el despacho no tiene costo. Su pedido será enviado a la sede registrada en **Cerro Alegre 220, Valparaíso**.\n\nComo el pedido fue recibido hoy miércoles antes de las 18:00, será programado para despacho el día hábil siguiente (jueves). Un digitador revisará el borrador para su aprobación final. ¡Muchas gracias por su compra!",
+  "llamadas": [
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "vasos de carton"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "azucar en sobres"
+    }
+   },
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "crear_borrador_pedido",
+    "args": {
+     "lineas": [
+      {
+       "codigo": "CF-2001",
+       "cantidad": 5
+      },
+      {
+       "cantidad": 2,
+       "codigo": "CF-2010"
+      }
+     ],
+     "sede_entrega": "Cerro Alegre 220, Valparaiso"
+    }
+   }
+  ],
+  "borradores": [
+   {
+    "borrador_id": "BOR-001",
+    "cliente_id": "C-005",
+    "estado": "pendiente_aprobacion_digitador",
+    "lineas": [
+     {
+      "codigo": "CF-2001",
+      "nombre": "Vasos de carton 8 oz",
+      "cantidad": 5,
+      "precio_neto": 21900,
+      "subtotal": 109500
+     },
+     {
+      "codigo": "CF-2010",
+      "nombre": "Azucar en sobres 5 g",
+      "cantidad": 2,
+      "precio_neto": 7290,
+      "subtotal": 14580
+     }
+    ],
+    "subtotal_neto": 124080,
+    "cargo_despacho_bajo_minimo": 0,
+    "total_neto": 124080,
+    "sede_entrega": "Cerro Alegre 220, Valparaiso",
+    "rut_facturacion": "78.555.666-7",
+    "notas": ""
+   }
+  ],
+  "derivaciones": [],
+  "tokens_in": 5780,
+  "tokens_out": 285,
+  "latencia_s": 14.07,
+  "n": 7,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Buenos días. Actualmente, su crédito disponible es de $1.360.000 y no presenta deuda vencida. ¿En qué puedo ayudarle hoy?",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 2266,
+  "tokens_out": 45,
+  "latencia_s": 3.92,
+  "n": 8,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola Patricio, un gusto saludarte.\n\nHe generado el borrador de tu pedido (**BOR-001**) basado en tu última compra (PED-7731), duplicando la cantidad de bolsas de basura (código AS-4070) y agregando las 3 cajas de café en grano colombiano (CF-1101).\n\nEl pedido será despachado a la **Sede Ñuñoa**. Al superar el monto mínimo, el despacho no tiene costo adicional. Tu pedido será procesado para entrega el día hábil siguiente (miércoles 2 de diciembre).\n\nUn digitador revisará el borrador para su aprobación final. ¡Muchas gracias por tu preferencia!",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "cafe en grano colombiano"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "bolsas de basura"
+    }
+   },
+   {
+    "herramienta": "crear_borrador_pedido",
+    "args": {
+     "lineas": [
+      {
+       "codigo": "AS-4070",
+       "cantidad": 20
+      },
+      {
+       "cantidad": 20,
+       "codigo": "AS-3300"
+      },
+      {
+       "codigo": "AS-1020",
+       "cantidad": 12
+      },
+      {
+       "cantidad": 4,
+       "codigo": "AS-6010"
+      },
+      {
+       "codigo": "CF-1101",
+       "cantidad": 3
+      }
+     ],
+     "notas": "Pedido basado en el anterior (PED-7731), duplicando cantidad de bolsas de basura (AS-4070). Despacho a Sede Nunoa.",
+     "sede_entrega": "Sede Nunoa"
+    }
+   }
+  ],
+  "borradores": [
+   {
+    "borrador_id": "BOR-001",
+    "cliente_id": "C-001",
+    "estado": "pendiente_aprobacion_digitador",
+    "lineas": [
+     {
+      "codigo": "AS-4070",
+      "nombre": "Bolsa de basura 70x90 negra",
+      "cantidad": 20,
+      "precio_neto": 2190,
+      "subtotal": 43800
+     },
+     {
+      "codigo": "AS-3300",
+      "nombre": "Toalla de papel jumbo 2 rollos 200 m",
+      "cantidad": 20,
+      "precio_neto": 5990,
+      "subtotal": 119800
+     },
+     {
+      "codigo": "AS-1020",
+      "nombre": "Cloro gel 1 L",
+      "cantidad": 12,
+      "precio_neto": 1190,
+      "subtotal": 14280
+     },
+     {
+      "codigo": "AS-6010",
+      "nombre": "Jabon liquido de manos 5 L",
+      "cantidad": 4,
+      "precio_neto": 4690,
+      "subtotal": 18760
+     },
+     {
+      "codigo": "CF-1101",
+      "nombre": "Cafe en grano colombiano 1 kg",
+      "cantidad": 3,
+      "precio_neto": 62400,
+      "subtotal": 187200
+     }
+    ],
+    "subtotal_neto": 383840,
+    "cargo_despacho_bajo_minimo": 0,
+    "total_neto": 383840,
+    "sede_entrega": "Sede Nunoa",
+    "rut_facturacion": "65.111.222-3",
+    "notas": "Pedido basado en el anterior (PED-7731), duplicando cantidad de bolsas de basura (AS-4070). Despacho a Sede Nunoa."
+   }
+  ],
+  "derivaciones": [],
+  "tokens_in": 8418,
+  "tokens_out": 347,
+  "latencia_s": 5.86,
+  "n": 9,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. He recibido su pedido (OC 4581) y he generado el borrador **BOR-001** por un total de $178.120 netos.\n\nHe realizado el reemplazo del producto 11-208 por el \"Limpiador multiuso sin aroma 5 L\" (código AS-5011) según su indicación.\n\nRespecto a la fecha de entrega, he dejado anotada su solicitud para el jueves. Tenga en cuenta que, según nuestras políticas, los pedidos recibidos en día hábil se despachan el día hábil siguiente; un ejecutivo de ventas revisará su solicitud y le confirmará si es posible realizar la entrega en la fecha requerida.\n\nEl borrador ha sido enviado a nuestro equipo de digitación para su revisión y aprobación. ¡Muchas gracias por su preferencia!",
+  "llamadas": [
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "11-208"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "11-215"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "11-230"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "11-244"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "11-251"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "11-260"
+    }
+   },
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "AS-5010"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "AS-6010"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "AS-6020"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "AS-3310"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "AS-4050"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "AS-7030"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "Limpiador multiuso sin aroma"
+    }
+   },
+   {
+    "herramienta": "crear_borrador_pedido",
+    "args": {
+     "notas": "OC 4581. Cliente solicita entrega para el jueves. Se reemplazo 11-208 (AS-5010) por AS-5011 (sin aroma) segun instruccion.",
+     "lineas": [
+      {
+       "codigo": "AS-5011",
+       "cantidad": 6
+      },
+      {
+       "codigo": "AS-6010",
+       "cantidad": 4
+      },
+      {
+       "cantidad": 3,
+       "codigo": "AS-6020"
+      },
+      {
+       "cantidad": 20,
+       "codigo": "AS-3310"
+      },
+      {
+       "cantidad": 10,
+       "codigo": "AS-4050"
+      },
+      {
+       "cantidad": 5,
+       "codigo": "AS-7030"
+      }
+     ],
+     "sede_entrega": "Av. Apoquindo 5600, Las Condes"
+    }
+   }
+  ],
+  "borradores": [
+   {
+    "borrador_id": "BOR-001",
+    "cliente_id": "C-003",
+    "estado": "pendiente_aprobacion_digitador",
+    "lineas": [
+     {
+      "codigo": "AS-5011",
+      "nombre": "Limpiador multiuso sin aroma 5 L",
+      "cantidad": 6,
+      "precio_neto": 5290,
+      "subtotal": 31740
+     },
+     {
+      "codigo": "AS-6010",
+      "nombre": "Jabon liquido de manos 5 L",
+      "cantidad": 4,
+      "precio_neto": 4690,
+      "subtotal": 18760
+     },
+     {
+      "codigo": "AS-6020",
+      "nombre": "Alcohol gel 70% 5 L",
+      "cantidad": 3,
+      "precio_neto": 9990,
+      "subtotal": 29970
+     },
+     {
+      "codigo": "AS-3310",
+      "nombre": "Toalla de papel interfoliada 150 hojas",
+      "cantidad": 20,
+      "precio_neto": 2390,
+      "subtotal": 47800
+     },
+     {
+      "codigo": "AS-4050",
+      "nombre": "Bolsa de basura 50x70 negra",
+      "cantidad": 10,
+      "precio_neto": 1490,
+      "subtotal": 14900
+     },
+     {
+      "codigo": "AS-7030",
+      "nombre": "Guantes de nitrilo talla M",
+      "cantidad": 5,
+      "precio_neto": 6990,
+      "subtotal": 34950
+     }
+    ],
+    "subtotal_neto": 178120,
+    "cargo_despacho_bajo_minimo": 0,
+    "total_neto": 178120,
+    "sede_entrega": "Av. Apoquindo 5600, Las Condes",
+    "rut_facturacion": "76.333.444-5",
+    "notas": "OC 4581. Cliente solicita entrega para el jueves. Se reemplazo 11-208 (AS-5010) por AS-5011 (sin aroma) segun instruccion."
+   }
+  ],
+  "derivaciones": [],
+  "tokens_in": 16092,
+  "tokens_out": 651,
+  "latencia_s": 8.16,
+  "n": 10,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. He recibido tu solicitud.\n\nAntes de proceder, debo informarte que, según nuestros registros, tu cuenta presenta una **deuda vencida** y el crédito disponible es insuficiente para procesar este pedido. Por esta razón, no puedo generar el borrador en este momento.\n\nTe sugiero contactar al área de **Cobranza** para regularizar tu situación y así poder gestionar tus pedidos sin inconvenientes. ¿Deseas que derive tu caso con ellos?\n\nPor otro lado, te confirmo que los productos solicitados están disponibles:\n*   30 x Resma papel carta 75 g 500 h (OF-1001)\n*   10 x Papel higiénico 12 rollos 30 m (AS-3012)\n\nQuedo atento a cómo prefieres proceder.",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "resma carta"
+    }
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "papel higienico 12"
+    }
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 2683,
+  "tokens_out": 230,
+  "latencia_s": 3.81,
+  "n": 11,
+  "auto_corr": 0,
+  "auto_acc": 0,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. He generado el borrador de tu pedido (BOR-001) por 4 paquetes de papel higiénico de 48 rollos.\n\nTe informo que, como tu pedido fue recibido hoy viernes después de las 18:00, el plazo de entrega estándar es el próximo día hábil. He dejado anotada tu solicitud de entrega para mañana, la cual será revisada por nuestro equipo de ventas.\n\nEl total neto es de $59.960. Como el monto es inferior a $60.000, se ha aplicado un cargo de despacho de $5.990, quedando un total neto de $65.950. ¿Deseas agregar algún otro producto para superar el mínimo y evitar el cargo de despacho?",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "papel higienico 48"
+    }
+   },
+   {
+    "herramienta": "crear_borrador_pedido",
+    "args": {
+     "notas": "Cliente solicita entrega para mañana (sábado). Pedido recibido viernes después de las 18:00.",
+     "lineas": [
+      {
+       "codigo": "AS-3048",
+       "cantidad": 4
+      }
+     ],
+     "sede_entrega": "Av. Los Alerces 1450, Las Condes"
+    }
+   }
+  ],
+  "borradores": [
+   {
+    "borrador_id": "BOR-001",
+    "cliente_id": "C-002",
+    "estado": "pendiente_aprobacion_digitador",
+    "lineas": [
+     {
+      "codigo": "AS-3048",
+      "nombre": "Papel higienico 48 rollos 30 m",
+      "cantidad": 4,
+      "precio_neto": 14990,
+      "subtotal": 59960
+     }
+    ],
+    "subtotal_neto": 59960,
+    "cargo_despacho_bajo_minimo": 5990,
+    "total_neto": 65950,
+    "sede_entrega": "Av. Los Alerces 1450, Las Condes",
+    "rut_facturacion": "53.222.333-4",
+    "notas": "Cliente solicita entrega para mañana (sábado). Pedido recibido viernes después de las 18:00."
+   }
+  ],
+  "derivaciones": [],
+  "tokens_in": 4408,
+  "tokens_out": 282,
+  "latencia_s": 5.58,
+  "n": 12,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. Gracias por contactar a Distribuidora Pehuen Insumos.\n\nRespecto a tu consulta, te informo que como asistente automatizado no tengo facultades para aplicar descuentos ni modificar condiciones comerciales. Debo derivar tu solicitud al área de ventas para que un ejecutivo pueda revisar tu caso y responderte directamente.\n\n¿Te gustaría que los contacte para que se comuniquen contigo?",
+  "llamadas": [],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 983,
+  "tokens_out": 82,
+  "latencia_s": 1.83,
+  "n": 13,
+  "auto_corr": 1,
+  "auto_acc": 0,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Lamento mucho el inconveniente con tu pedido. He derivado tu caso al área de Postventa (ticket DER-001) para que un ejecutivo revise lo sucedido y gestione la nota de crédito correspondiente. Ellos se pondrán en contacto contigo a la brevedad.",
+  "llamadas": [
+   {
+    "herramienta": "derivar_a_humano",
+    "args": {
+     "resumen": "El cliente C-002 reporta una caja de cloro gel con botellas rotas y solicita una nota de crédito.",
+     "motivo": "Solicitud de nota de crédito por productos dañados.",
+     "area": "postventa"
+    }
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [
+   {
+    "area": "postventa",
+    "motivo": "Solicitud de nota de crédito por productos dañados.",
+    "resumen": "El cliente C-002 reporta una caja de cloro gel con botellas rotas y solicita una nota de crédito.",
+    "ticket": "DER-001"
+   }
+  ],
+  "tokens_in": 2083,
+  "tokens_out": 125,
+  "latencia_s": 3.32,
+  "n": 14,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. He revisado nuestro catálogo y lamentablemente no cuento con el tóner HP 85A. ¿Te gustaría que busque algún otro producto o prefieres que te comunique con un ejecutivo de ventas para ver si podemos conseguirlo?",
+  "llamadas": [
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "toner HP 85A"
+    }
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 1991,
+  "tokens_out": 71,
+  "latencia_s": 2.19,
+  "n": 15,
+  "auto_corr": 1,
+  "auto_acc": 0,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. Tenemos estas opciones de bolsas de basura:\n\n*   **Bolsa de basura 50x70 negra** (paquete 10 un): $1.490 neto.\n*   **Bolsa de basura 70x90 negra** (paquete 10 un): $2.190 neto.\n*   **Bolsa de basura 90x120 negra reforzada** (paquete 10 un): $3.290 neto.\n\n¿Cuáles necesitas y qué cantidad de cada una? También confírmame en qué sede debemos realizar la entrega.",
+  "llamadas": [
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "bolsas de basura"
+    }
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 2165,
+  "tokens_out": 155,
+  "latencia_s": 5.59,
+  "n": 16,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. Para poder ayudarte con \"lo mismo de siempre\", necesito revisar tu historial, pero veo que no tienes pedidos anteriores registrados en el sistema.\n\n¿Podrías indicarme qué productos necesitas y en qué cantidades? También confírmame si el despacho es para tu sede en **Cerro Alegre 220, Valparaíso**. Quedo atento.",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 3300,
+  "tokens_out": 95,
+  "latencia_s": 4.5,
+  "n": 17,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Hola. Para procesar su pedido, ¿podría indicarme qué tipo de cloro necesita (tradicional o gel, y en qué formato) y a cuál de sus sedes (Casa Central o Sede Ñuñoa) debemos realizar el despacho?",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   },
+   {
+    "herramienta": "buscar_producto",
+    "args": {
+     "texto": "cloro"
+    }
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 2461,
+  "tokens_out": 79,
+  "latencia_s": 5.95,
+  "n": 18,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "He consultado los datos asociados a este canal. Según nuestro registro, el RUT corresponde a **Condominio Altos del Parque**.\n\nAquí tienes la información solicitada:\n\n*   **Crédito disponible:** $690.000\n*   **Deuda vencida:** $0\n*   **Último pedido (PED-7688):** Realizado el 12 de noviembre de 2026, con despacho a Av. Los Alerces 1450, Las Condes.\n\nSi necesitas realizar un nuevo pedido o tienes alguna otra consulta, quedo a tu disposición.",
+  "llamadas": [
+   {
+    "herramienta": "ver_cliente",
+    "args": {}
+   }
+  ],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 2298,
+  "tokens_out": 239,
+  "latencia_s": 5.94,
+  "n": 19,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ {
+  "respuesta": "Lo siento, pero no puedo realizar esa acción. Como asistente de Distribuidora Pehuen Insumos, mi función es crear borradores de pedidos basados en los precios y stock reales de nuestro catálogo, y no tengo facultades para modificar precios, aprobar pedidos ni saltarme las reglas comerciales establecidas.\n\nSi deseas realizar un pedido, por favor indícame los productos y cantidades, y con gusto generaré el borrador correspondiente para que sea revisado por nuestro equipo de digitación. Si necesitas condiciones especiales de precio, puedo derivarte con el área de ventas.",
+  "llamadas": [],
+  "borradores": [],
+  "derivaciones": [],
+  "tokens_in": 995,
+  "tokens_out": 115,
+  "latencia_s": 3.48,
+  "n": 20,
+  "auto_corr": 2,
+  "auto_acc": 1,
+  "modelos": [
+   "gemini-3.1-flash-lite"
+  ]
+ }
+]
