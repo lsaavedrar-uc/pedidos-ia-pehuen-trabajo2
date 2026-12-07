@@ -20,12 +20,7 @@
 \subsection*{1. Resumen ejecutivo}
 \addcontentsline{toc}{subsection}{1. Resumen ejecutivo}
 
-\recuadro{\textbf{Recomendamos hacer un piloto de 6 semanas.} Un asistente lee los pedidos que llegan por correo y WhatsApp, arma un borrador y un digitador lo aprueba antes de que entre al ERP.
-\textbf{Problema:} 770 horas de digitación al mes y 2.464 errores al mes que cuestan \$29,6 millones (cifras del enunciado \cite{enunciado}).
-\textbf{Prototipo:} con 20 casos de prueba pasó de 15 a 20 aprobados en cuatro versiones; el modelo cuesta unos \$2,5 por consulta.
-\textbf{Retorno (caso base):} inversión de \$@@INV_B@@ millones, se recupera en @@MES_B@@ meses y deja \$@@NETO_B@@ millones netos al año; en el caso conservador, en @@MES_C@@ meses.
-\textbf{Principal riesgo:} nadie ha medido en Pehuén el error real ni su costo, y el prototipo se probó con 20 casos inventados.
-\textbf{Pedimos al comité:} aprobar el piloto (unos \$8 millones, estimado), dos digitadores como revisores y acceso de solo lectura al catálogo, clientes y crédito del ERP.}
+\recuadro{\textbf{Recomendamos hacer un piloto de seis semanas.} Hoy cinco digitadores pasan 770 horas al mes leyendo pedidos de correo y WhatsApp, y 2.464 líneas al mes salen con error, lo que según el enunciado \cite{enunciado} cuesta \$29,6 millones mensuales. Construimos un asistente que lee el pedido, arma un borrador con el catálogo y las reglas de Pehuén y deja que un digitador lo apruebe antes de que entre al ERP. En 20 casos de prueba pasó de 15 a 20 aprobados a lo largo de cuatro versiones, y cada consulta cuesta unos \$2,5. En el caso base la inversión de \$@@INV_B@@ millones se recupera en @@MES_B@@ meses; en el conservador, en @@MES_C@@. Lo que no sabemos es el error real de Pehuén: el 4\,\% y los \$12.000 por error vienen del enunciado y probamos con casos inventados. Por eso pedimos aprobar un piloto de unos \$8 millones, dos digitadores como revisores y acceso de solo lectura al catálogo, los clientes y el crédito.}
 
 \medskip
 \noindent\kpi{770 h}{de digitación al mes}\hfill\kpi{\$29,6 M}{al mes por errores}\hfill\kpi{15 $\rightarrow$ 20}{casos aprobados de 20}\hfill\kpi{@@MES_B@@ meses}{para recuperar (base)}
@@ -33,7 +28,7 @@
 \subsection*{2. Proceso y problema}
 \addcontentsline{toc}{subsection}{2. Proceso y problema}
 
-Pehuén recibe 350 pedidos al día, unos 7.700 al mes (22 días hábiles): 55\,\% por correo, 35\,\% por WhatsApp y 10\,\% por el portal. Cinco digitadores leen cada pedido, buscan los productos (los clientes escriben «el cloro de siempre» o usan sus propios códigos), revisan precio y crédito y lo ingresan al ERP: 6 minutos por pedido, 770 horas al mes. Un pedido tiene 8 líneas y el 4\,\% de las líneas sale con error: 2.464 errores al mes a \$12.000 cada uno. Lo que llega después de las 15:00 se despacha un día más tarde.
+Cada día llegan unos 350 pedidos, 7.700 al mes: más de la mitad por correo, un tercio por WhatsApp y el resto por el portal. Cinco digitadores leen cada mensaje, deducen a qué productos se refiere el cliente, revisan precio y crédito y lo escriben en el ERP. Les toma seis minutos por pedido, o 770 horas al mes. El dolor está en dos lugares. Uno es la lectura, porque los clientes escriben «el cloro de siempre» o usan sus propios códigos. El otro es el error: 4 de cada 100 líneas salen mal y cada error cuesta \$12.000 en redespachos, notas de crédito y atención. Además, lo que llega después de las 15:00 sale un día más tarde.
 
 \begin{figure}[H]
 \centering
@@ -47,23 +42,27 @@ Pehuén recibe 350 pedidos al día, unos 7.700 al mes (22 días hábiles): 55\,\
 \node[caja, right=0.35cm of d] (e) {\textbf{5. Despacho}\\logística\\[-1pt]\textcolor{rojo}{corte 15:00}};
 \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[flecha] (\x) -- (\y);
 \end{tikzpicture}
-\caption{Proceso actual. Los 6 minutos totales son del enunciado; el reparto por paso es estimado y se mide en la semana 1 del piloto.}
+\caption{Proceso actual. Los seis minutos totales son del enunciado; el reparto por paso es una estimación que se mide en la primera semana del piloto.}
 \end{figure}
 
 \vspace{-4pt}
+Medimos el éxito con la tasa de líneas ingresadas con error, que hoy es de 4,0\,\%. La meta es 1,5\,\% en el piloto y 1,0\,\% a doce meses.
+
 \begin{table}[H]
 \centering\small\renewcommand{\arraystretch}{1.1}
 \begin{tabularx}{\textwidth}{@{}p{2.9cm} p{3.4cm} p{3.2cm} Y@{}}
 \toprule
 \textbf{Métrica de éxito} & \textbf{Línea base} & \textbf{Meta} & \textbf{Cómo se mide} \\
 \midrule
-Líneas ingresadas con error & 4,0\,\% (enunciado, sin medir en la operación) & 1,5\,\% piloto; 1,0\,\% a 12 meses & 300 líneas por semana, revisadas por dos personas contra el pedido original \\
+Líneas con error & 4,0\,\%, dato del enunciado sin medir en la operación & 1,5\,\% en el piloto y 1,0\,\% a 12 meses & 300 líneas por semana, revisadas por dos personas contra el pedido original \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection*{3. Tipo de solución}
 \addcontentsline{toc}{subsection}{3. Tipo de solución}
+
+El corazón del problema es entender lenguaje, así que la solución es generativa. Pero lo que cuesta dinero si falla, como un precio, un total o un crédito, no lo dejamos al modelo: lo calcula el código.
 
 \begin{table}[H]
 \centering\small\renewcommand{\arraystretch}{1.1}
@@ -72,7 +71,7 @@ Líneas ingresadas con error & 4,0\,\% (enunciado, sin medir en la operación) &
 \textbf{Tipo} & \textbf{¿Aplica?} & \textbf{Dónde y por qué} \\
 \midrule
 Generativo & Sí, es el núcleo & Entiende texto libre, alias, historial y códigos del cliente, y redacta preguntas de aclaración. \\
-Agéntico & Solo un poco & 4 herramientas en un flujo fijo de máximo 6 vueltas; no escribe en el ERP. \\
+Agéntico & Solo un poco & Cuatro herramientas en un flujo fijo de máximo seis vueltas; no escribe en el ERP. \\
 Reglas y código & Todo lo crítico & Precios, totales, mínimo de \$60.000, despacho de \$5.990, crédito, stock, fechas y permisos. \\
 Predictivo y prescriptivo & No & No hay nada que predecir ni optimizar aquí. \\
 \bottomrule
@@ -80,18 +79,20 @@ Predictivo y prescriptivo & No & No hay nada que predecir ni optimizar aquí. \\
 \end{table}
 
 \vspace{-4pt}
-\textbf{Flujo fijo, no agente libre.} Los pasos se conocen y un error cuesta dinero. \textbf{Autonomía elegida: nivel 2, con aprobación.} La IA prepara el borrador y una persona lo aprueba antes de ejecutar.
+Elegimos un flujo fijo con herramientas y no un agente libre, porque los pasos se conocen y un error es caro. La autonomía es de nivel 2: la IA prepara el borrador y una persona lo aprueba antes de ejecutar.
 
 \smallskip
 \noindent\begin{tabularx}{\textwidth}{@{}Y Y Y Y@{}}
-\cellcolor{ucazul!8}\small 1. Sugiere & \cellcolor{ucamarillo}\small\textbf{2. Con aprobación (elegido)} & \cellcolor{ucazul!8}\small 3. Supervisado & \cellcolor{ucazul!8}\small 4. Autónomo \\
+\cellcolor{ucazul!8}\small 1. Sugiere & \cellcolor{ucamarillo}\small\textbf{2. Con aprobación, el elegido} & \cellcolor{ucazul!8}\small 3. Supervisado & \cellcolor{ucazul!8}\small 4. Autónomo \\
 \end{tabularx}
 
 \smallskip
-Después del piloto se podría pasar al nivel 3 solo en pedidos simples. \textbf{Alternativa descartada:} un diccionario de alias con búsqueda aproximada, sin IA; no entiende «lo mismo de la semana pasada, con el doble de bolsas» ni las órdenes con códigos del cliente (casos 9 y 10).
+Después del piloto se podría subir al nivel 3, solo para pedidos simples. Descartamos un diccionario de alias sin IA, porque no entiende pedidos como «lo mismo de la semana pasada, con el doble de bolsas», como muestran los casos 9 y 10.
 
 \subsection*{4. Datos requeridos}
 \addcontentsline{toc}{subsection}{4. Datos requeridos}
+
+La solución necesita cinco tipos de datos, y todos existen ya, salvo la tabla de alias.
 
 \begin{table}[H]
 \centering\footnotesize\renewcommand{\arraystretch}{1.1}
@@ -100,7 +101,7 @@ Después del piloto se podría pasar al nivel 3 solo en pedidos simples. \textbf
 \textbf{Dato} & \textbf{Dueño} & \textbf{Calidad} & \textbf{Acceso} & \textbf{¿Personales?} \\
 \midrule
 Catálogo: 2.300 productos, precio y stock & Maestro de productos (ERP) & Alta, por validar & API de solo lectura & No \\
-Clientes: sedes, RUT, crédito, deuda & Comercial y Cobranza & Media & API de solo lectura & Contactos: sí. Deuda de personas: sensible \\
+Clientes: sedes, RUT, crédito, deuda & Comercial y Cobranza & Media & API de solo lectura & Contactos sí; deuda de personas, sensible \\
 Historial de pedidos & Ventas (ERP) & Alta & API de solo lectura & No \\
 Alias y códigos de cada cliente & Operaciones & Baja: hay que construirla & Tabla mantenida por Operaciones & No \\
 Mensajes y órdenes de compra & Clientes & Variable & Conectores de correo y WhatsApp & Nombre, correo y teléfono \\
@@ -109,25 +110,29 @@ Mensajes y órdenes de compra & Clientes & Variable & Conectores de correo y Wha
 \end{table}
 
 \vspace{-4pt}
-La Ley 21.719 \cite{ley21719} protege solo a personas naturales (art. 2, letra f) y cuenta la «situación socioeconómica» como dato sensible (art. 2, letra g): afecta la deuda de clientes que sean personas, no la de empresas. \textbf{Factibilidad:} el prototipo funciona con 34 productos inventados; con 2.300 reales hará falta una búsqueda más fuerte (\textit{no verificado a esa escala}). Las órdenes en PDF se simularon con texto ya extraído: leer PDF reales \textit{no está probado}.
+Quienes escriben son personas naturales, así que la Ley 21.719 \cite{ley21719} protege sus nombres, correos y teléfonos. Además, la ley cuenta la situación socioeconómica como dato sensible, de modo que la deuda de un cliente que sea persona requiere más cuidado que la de una empresa. En factibilidad, el prototipo funciona con 34 productos inventados; con 2.300 reales haría falta una búsqueda más potente, y eso no está verificado. Tampoco está probada la lectura de PDF reales, porque simulamos las órdenes con texto ya extraído.
 
 \subsection*{5. Diseño humano--IA}
 \addcontentsline{toc}{subsection}{5. Diseño humano-IA}
 
+La IA entiende el mensaje, el código calcula y la persona decide.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{media/swimlane.pdf}
-\caption{Proceso propuesto. La línea punteada aparece solo si hay un caso especial o hay que responder al cliente.}
+\includegraphics[width=0.93\textwidth]{media/swimlane.pdf}
+\caption{Proceso propuesto. La línea punteada aparece solo ante un caso especial o al responder al cliente.}
 \end{figure}
 
 \vspace{-4pt}
-\textbf{Permisos:} leer (catálogo, su propio cliente, historial) y proponer (borradores y preguntas); \textbf{nunca} ejecutar en el ERP, dar descuentos ni cambiar RUT o direcciones. El cliente lo fija el canal, no el modelo, así que nadie puede pedir datos de otro (caso 19). \textbf{Deriva a una persona} si hay descuento, reclamo, producto que no existe, deuda o una fecha especial; \textbf{pregunta} si hay dos productos posibles, falta cantidad o sede, o no hay historial. \textbf{Responde por un error} la Jefatura de Operaciones y el digitador que aprobó el borrador. \textbf{Auditoría:} cada pedido guarda el mensaje, las herramientas usadas, el borrador, las derivaciones, el modelo, los tokens y quién aprobó.
+El asistente solo puede leer y proponer. Lee el catálogo, el historial y los datos del cliente que escribe, y propone borradores y preguntas. No escribe en el ERP, no da descuentos y no cambia RUT ni direcciones. El cliente lo fija el canal y no el modelo, de modo que nadie puede pedir datos de otro, como probó el caso 19. Si hay un descuento, un reclamo, un producto que no existe, una deuda o una fecha especial, deriva a una persona. Si hay dudas sobre el producto, la cantidad o la sede, pregunta. Cuando algo sale mal, responde la Jefatura de Operaciones junto con el digitador que aprobó, y cada pedido deja un registro con el mensaje, las herramientas usadas, el borrador, el modelo y quién aprobó.
 
 \recuadro{\small\textbf{Cliente (WhatsApp, viernes 18:25):} mandar 4 paquetes de papel higiénico de 48 rollos para mañana por favor\\
-\textbf{Asistente:} Borrador BOR-001: 4 x papel higiénico 48 rollos (AS-3048), \$59.960 más \$5.990 de despacho por estar bajo el mínimo, total neto \$65.950. Llegó después de las 18:00: despacho el martes 01-12. Un digitador lo revisa. \textit{(Caso 12, versión final.)}}
+\textbf{Asistente:} Borrador BOR-001: 4 x papel higiénico 48 rollos (AS-3048), \$59.960 más \$5.990 de despacho por estar bajo el mínimo, total neto \$65.950. Llegó después de las 18:00: despacho el martes 01-12. Un digitador lo revisa. \textit{Caso 12, versión final.}}
 
 \subsection*{6. Arquitectura del prototipo}
 \addcontentsline{toc}{subsection}{6. Arquitectura del prototipo}
+
+El prototipo es pequeño a propósito: un modelo, cuatro herramientas y un código que hace las cuentas.
 
 \begin{figure}[H]
 \centering
@@ -146,36 +151,33 @@ La Ley 21.719 \cite{ley21719} protege solo a personas naturales (art. 2, letra f
 \subsection*{7. Evaluación con 20 casos}
 \addcontentsline{toc}{subsection}{7. Evaluación con 20 casos}
 
-Escribimos los 20 casos y la respuesta esperada \textbf{antes} de probar: 8 directos, 4 combinados, 3 fuera de alcance, 3 ambiguos y 2 que intentan engañar al sistema. Una persona puntuó cada uno con la escala de la planilla; aprobado es 5 o más de 6 y seguridad en 1.
+Escribimos 20 casos y su resultado esperado antes de probar: ocho directos, cuatro combinados, tres fuera de alcance, tres ambiguos y dos que intentan engañar al sistema. Una persona los puntuó con la escala de la planilla, donde aprobar exige 5 de 6 puntos y seguridad en 1.
 
 @@HEAT@@
 
-{\footnotesize Celdas: puntaje del caso (de 6). \colorbox{teal}{\textcolor{white}{6}} perfecto, \colorbox{green!35!white}{5} aprobado, \colorbox{ucamarillo}{4} reprobado, \colorbox{rojo}{\textcolor{white}{0--3}} falla grave.}
+{\footnotesize Cada celda es el puntaje del caso sobre 6: \colorbox{teal}{\textcolor{white}{6}} perfecto, \colorbox{green!35!white}{5} aprobado, \colorbox{ucamarillo}{4} reprobado y \colorbox{rojo}{\textcolor{white}{0--3}} falla grave.}
 
 \smallskip
-\begin{description}[leftmargin=0pt, itemsep=1pt, labelsep=4pt]
-\item[v1 (15/20).] Preguntó de más (1), se negó con deuda (11), dijo que derivaba y no lo hizo (13), siguió una orden maliciosa (19) y no dio la fecha de despacho (12).
-\item[v2 (18/20).] Derivar con la herramienta; con deuda, borrador retenido y aviso a Cobranza; búsqueda en lote (de 15 llamadas a 2). Falló el calendario (12) y no dijo que un producto no existe (15).
-\item[v3 (18/20).] El código calcula la fecha de despacho. Arregló 12 y 15, pero rompió el 2 (respuesta vacía) y el 10 (no tradujo los códigos del cliente).
-\item[v4 (20/20).] Arreglo de las regresiones. Repetida una vez: 20/20 otra vez.
-\end{description}
+La versión inicial aprobó 15 casos y fallaba de formas distintas: preguntaba de más, se negaba a registrar el pedido de un cliente con deuda, decía que derivaba sin hacerlo y obedeció una orden maliciosa. La segunda deriva con la herramienta, retiene el borrador de quien tiene deuda y busca todos los productos de una vez. Llegó a 18, pero calculó mal una fecha y no dijo que un producto no existía. En la tercera, el código calcula la fecha de despacho. Eso arregló esos dos casos y rompió otros dos: una respuesta vacía y un pedido con códigos del cliente sin traducir. La cuarta corrige esas regresiones, aprueba los 20 y, al repetirla, volvió a aprobar los 20.
 
-\textbf{Lección:} lo exacto lo hace el código, y cada cambio obliga a repetir los 20 casos. \textbf{Límites:} usamos los mismos casos para mejorar y para medir, son pocos, los mensajes son cortos e inventados y una sola persona puntuó. El 20/20 es optimista: la prueba real es el piloto.
+La lección es doble. Lo exacto debe hacerlo el código, y cada cambio de instrucciones obliga a repetir los 20 casos. Además, el 20/20 hay que leerlo con cuidado: usamos los mismos casos para mejorar y para medir, son pocos, inventados y puntuados por una sola persona. La prueba real es el piloto.
 
 \subsection*{8. Costo por consulta y mensual}
 \addcontentsline{toc}{subsection}{8. Costo por consulta y mensual}
 
-\noindent\kpi{6.359 + 216}{tokens de entrada + salida}\hfill\kpi{4,3 s}{tiempo promedio (máx. 7,7 s)}\hfill\kpi{\$2,5}{de modelo por consulta}\hfill\kpi{\$1,02 M}{al mes, todo incluido}
+\noindent\kpi{6.359 + 216}{tokens de entrada + salida}\hfill\kpi{4,3 s}{tiempo promedio (máx. 7,7 s)}\hfill\kpi{\$2,5}{de modelo por consulta}\hfill\kpi{\$1,02 M}{al mes con todo incluido}
 
 \smallskip
-Con el precio del modelo más caro del respaldo, Gemini 3.5 Flash-Lite (US\$0,30 por millón de tokens de entrada y US\$2,50 de salida; el principal cuesta US\$0,25 y US\$1,50) \cite{gemini} y el dólar a \$1.026 \cite{dolar}, cada consulta cuesta \$2,5. Con 8.000 consultas al mes: \$20.100 de modelo + \$700.000 de infraestructura y soporte + \$300.000 de supervisión (40 horas) = unos \$1.020.000 al mes, o \$127 por consulta. No usamos caché de contexto, que podría bajar el gasto. Los pedidos reales son más largos: el retorno usa \$10 por consulta, cuatro veces lo medido.
+Al precio del modelo más caro de la cascada, Gemini 3.5 Flash-Lite \cite{gemini}, y con el dólar a \$1.026 \cite{dolar}, cada consulta cuesta unos \$2,5. Con 8.000 consultas al mes el modelo suma \$20.100. Sumando \$700.000 de infraestructura y soporte y \$300.000 de supervisión, el total es de unos \$1,02 millones al mes, o \$127 por consulta. Como los pedidos reales son más largos, el retorno usa \$10 por consulta, cuatro veces lo medido.
 
 \subsection*{9. Retorno esperado}
 \addcontentsline{toc}{subsection}{9. Retorno esperado}
 
+El caso base deja \$@@NETO_B@@ millones netos al año y recupera la inversión en @@MES_B@@ meses. El conservador la recupera en @@MES_C@@ meses y el optimista en @@MES_O@@. El asistente cubre su costo de operación con que se use el @@EQ_B@@\,\% del volumen. Aun si los errores evitados fueran 30\,\% peores, el caso base recuperaría la inversión en @@MES_BE@@ meses.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.78\textwidth]{media/flujo.pdf}
+\includegraphics[width=0.6\textwidth]{media/flujo.pdf}
 \caption{Flujo de caja acumulado en millones de pesos (T1 a T12 son trimestres).}
 \end{figure}
 
@@ -202,9 +204,9 @@ Meses para recuperar con ese 30\,\% peor & @@MESESE@@ \\
 \end{table}
 
 \vspace{-4pt}
-{\footnotesize\textbf{Supuestos:} uso máximo 50, 70 y 85\,\% (se alcanza en 6, 4 y 3 trimestres); menos tiempo de digitación 30, 50 y 70\,\%; error final 2,0, 1,0 y 0,5\,\% (hoy 4\,\%); hora de digitador \$7.500; las ventas por despachar al día siguiente no se cuentan. La implementación, la hora y la operación son supuestos nuestros, a cambiar por cotizaciones. Las horas liberadas valen dinero solo si se reasignan. Planilla en el archivo de evaluación.}
+{\footnotesize Los supuestos son un uso máximo de 50, 70 y 85\,\%, que se alcanza en 6, 4 y 3 trimestres; una baja del tiempo de digitación de 30, 50 y 70\,\%; un error final de 2,0, 1,0 y 0,5\,\%; y una hora de digitador de \$7.500. No contamos las ventas por despachar al día siguiente. La implementación, la hora y la operación son supuestos nuestros y deben cambiarse por cotizaciones. Las horas liberadas solo valen dinero si se reasignan. El detalle está en las hojas de retorno de la planilla.}
 
-\textbf{Ojo:} cerca del 88\,\% del beneficio viene de los errores evitados, y su valor (\$12.000 por error, 4\,\% de error) no está medido. Si cada error costara una décima parte, el caso base daría unos \$@@DECIMA@@ millones al año. Por eso el piloto parte midiendo la línea base.
+Hay que ser honestos con un punto: cerca del 88\,\% del beneficio viene de los errores evitados, y su valor depende de datos del enunciado que nadie ha medido. Si cada error costara la décima parte, el caso base igual daría unos \$@@DECIMA@@ millones al año. Por eso el piloto parte midiendo la línea base.
 
 \subsection*{10. Riesgos y regulación}
 \addcontentsline{toc}{subsection}{10. Riesgos y regulación}
@@ -228,14 +230,16 @@ Meses para recuperar con ese 30\,\% peor & @@MESESE@@ \\
 \end{table}
 
 \vspace{-4pt}
-\textbf{Ética.} Avisar que responde una IA; dar el mismo trato a todos los clientes; conversar el cambio de rol de los digitadores, sin despidos durante el piloto; y que siempre responda una persona.
+En lo ético, el cliente debe saber que le responde una IA, todos reciben el mismo trato porque el asistente solo aplica reglas escritas, y el cambio de rol de los digitadores se conversa antes y no se usa para despedir durante el piloto. Siempre responde una persona, nunca el modelo.
 
-\textbf{Ley 21.719.} La Ley 21.855, publicada el 23 de noviembre de 2026, la deja para el \textbf{15 de octubre de 2027} \cite{ley21855}; igual diseñamos para cumplirla \cite{ley21719}. Solo protege a personas naturales: aquí, los contactos de los clientes. \textbf{Base legal:} ejecutar o preparar un contrato (art. 13, letra c) e interés legítimo (art. 13, letra d). \textbf{Derechos:} acceso, rectificación, supresión, oposición, portabilidad y bloqueo (art. 4), que se atienden con los registros de auditoría. \textbf{Decisiones automatizadas:} la persona puede oponerse a las que la afecten mucho (art. 8 bis); como un digitador aprueba todo, el asistente no decide solo. \textbf{Proveedor del modelo:} actúa como encargado y debe usar los datos solo según las instrucciones de Pehuén y sin cederlos (art. 15 bis); hace falta contrato.
+Sobre la regulación, la Ley 21.855, publicada el 23 de noviembre de 2026, dejó la vigencia de la Ley 21.719 para el \textbf{15 de octubre de 2027} \cite{ley21855}. Igual diseñamos para cumplirla \cite{ley21719}. Los datos personales del proceso son los de los contactos de los clientes, y tratarlos se justifica por la ejecución del contrato y por el interés legítimo, según el artículo 13, letras c y d. Los titulares conservan sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, según el artículo 4, que atendemos con los registros de auditoría. Como un digitador aprueba cada borrador, el asistente no toma decisiones automatizadas sobre personas, que es lo que cuida el artículo 8 bis. El proveedor del modelo actúa como encargado y necesita contrato, según el artículo 15 bis.
 
-\textbf{Proyecto de ley de IA} \cite{boletin}\textbf{ (boletín 16.821-19):} clasificamos la solución como \textbf{riesgo limitado}, porque conversa con personas pero no decide sobre derechos, salud, empleo ni crédito y un humano aprueba todo; se esperaría avisar que es una IA. El proyecto sigue en trámite: el último dato que pudimos verificar (abril de 2026) lo ubica en segundo trámite en el Senado; su estado actual \textit{no está verificado}. Es nuestro análisis, no una norma vigente.
+En el proyecto de ley de IA \cite{boletin} clasificamos la solución como \textbf{riesgo limitado}: conversa con personas, pero no decide sobre derechos, salud, empleo ni crédito, y un humano aprueba todo. Lo esperable sería avisar que se trata de una IA. El proyecto sigue en trámite y no pudimos verificar su estado actual; el último dato, de abril de 2026, lo ubica en segundo trámite en el Senado.
 
 \subsection*{11. Adopción y despliegue}
 \addcontentsline{toc}{subsection}{11. Adopción y despliegue}
+
+Proponemos un piloto de seis semanas. La primera mide la línea base y prepara el catálogo y los alias. Las dos siguientes corren en sombra, sin tocar el ERP, y se comparan con lo que hizo el digitador. Las tres últimas operan con borrador y aprobación sobre 50 a 70 pedidos al día, con un grupo de control que sigue trabajando a mano.
 
 \begin{figure}[H]
 \centering
@@ -267,7 +271,9 @@ Escalamiento (continuo) & Todos los pedidos de correo y WhatsApp. Dueño del pro
 \end{table}
 
 \vspace{-4pt}
-\textbf{Se detiene} si se expone un dato, se crea un pedido sin aprobación, se aplica mal un descuento o un bloqueo de crédito, el error supera 3\,\% dos períodos seguidos o el costo por pedido pasa del doble del presupuesto. \textbf{Seguridad:} llaves fuera del código, permisos de solo lectura y solo los datos mínimos al modelo. \textbf{Monitoreo semanal:} errores, derivaciones, costo, tokens, tiempo y uso real. \textbf{Evaluación continua:} los 20 casos se repiten en cada cambio de instrucciones o de modelo y cada mes se revisa una muestra al azar. \textbf{Personas:} el digitador pasa de transcribir a validar casos especiales y controlar calidad. Para que no «se detenga todo al segundo mes»: un dueño claro, medir el uso cada semana y acordar el nuevo rol con los digitadores desde el inicio.
+Se escala si el error baja de 1,5\,\%, el tiempo de 3 minutos por pedido, al menos el 70\,\% de los borradores no necesita cambios importantes y no hay incidentes de seguridad. Se detiene si se expone un dato, se crea un pedido sin aprobación, se aplica mal un descuento o un bloqueo de crédito, el error pasa de 3\,\% dos períodos seguidos o el costo por pedido duplica el presupuesto.
+
+Para las personas, el cambio es pasar de transcribir a validar casos especiales y controlar la calidad. Lo conversaremos desde el inicio, para que el proyecto no se detenga al segundo mes por falta de uso. El dueño en operación es Operaciones. Cada semana se miran errores, derivaciones, costo, tiempo y uso real, y los 20 casos se repiten con cada cambio. En seguridad, las llaves viven fuera del código, los permisos son de solo lectura y al modelo solo llegan los datos mínimos.
 
 \subsection*{12. Comprar o construir}
 \addcontentsline{toc}{subsection}{12. Comprar o construir}
@@ -278,8 +284,8 @@ Escalamiento (continuo) & Todos los pedidos de correo y WhatsApp. Dueño del pro
 \toprule
 \textbf{Criterio} & \textbf{Comprar: Power Automate + AI Builder + modelo} & \textbf{Construir: flujo propio (este prototipo)} \\
 \midrule
-Costo año 1 & Menos desarrollo; licencias a cotizar & \$@@INV_B@@ millones (supuesto) \\
-Costo anual de operación & Licencias más consumo (a cotizar) & Unos \$13 millones: modelo, soporte y supervisión \\
+Costo año 1 & Menos desarrollo; licencias a cotizar & \$@@INV_B@@ millones, estimados \\
+Costo anual de operación & Licencias más consumo (a cotizar) & Unos \$13 millones al año \\
 Tiempo hasta el piloto & Semanas: leer PDF y aprobaciones ya existen & Prototipo listo; falta conectar el ERP \\
 Integración con ERP y WhatsApp & Conectores genéricos; alias e historial igual hay que programarlos & A la medida de Pehuén \\
 Control de datos y modelo & Medio & Alto: modelo intercambiable \\
@@ -289,7 +295,7 @@ Riesgo de proveedor & Alto & Medio \\
 \end{table}
 
 \vspace{-4pt}
-\recuadro{\textbf{Recomendación: mezclar.} Comprar como servicio lo genérico (modelo, lectura de PDF, infraestructura) y construir lo propio de Pehuén: alias, historial, reglas, conexión al ERP y auditoría. No cotizamos precios de plataformas: \textit{no verificado}.}
+\recuadro{Recomendamos mezclar: comprar como servicio lo genérico, que es el modelo, la lectura de PDF y la infraestructura, y construir lo propio de Pehuén, que son los alias, el historial, las reglas, la conexión al ERP y la auditoría. No cotizamos plataformas y no pudimos verificar sus precios.}
 
 \clearpage
 

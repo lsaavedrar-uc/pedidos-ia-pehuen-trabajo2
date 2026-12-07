@@ -57,7 +57,7 @@ rep = {"REPO": REPO, "HEAT": HEAT, "CAPS": CAPS,
  "BH": r3(lambda x: M(x["ben_horas"])), "BE": r3(lambda x: M(x["ben_err"])), "INV": r3(lambda x: M(x["inv"])), "CC": r3(lambda x: M(x["costo_consulta"])), "OP": r3(lambda x: M(x["op"])),
  "NETO": r3(lambda x: f"\\textbf{{{M(x['neto_regimen'])}}}"), "MESES": r3(lambda x: F(x["meses"])), "EQ": r3(lambda x: F(x["equilibrio"] * 100) + "\\,\\%"),
  "NETOE": " & ".join(M(x["neto_regimen"]) for x in (cE, bE, oE)), "MESESE": " & ".join(F(x["meses"]) for x in (cE, bE, oE)),
- "DECIMA": F((b["ben_horas"] + b["ben_err"] * 0.1 - b["costo_consulta"] - b["op"]) / 1e6)}
+ "MES_O": F(o["meses"]), "MES_BE": F(bE["meses"]), "EQ_B": F(b["equilibrio"] * 100, 0), "DECIMA": F((b["ben_horas"] + b["ben_err"] * 0.1 - b["costo_consulta"] - b["op"]) / 1e6)}
 t = open("content_plantilla.tex").read()
 for k, v in rep.items(): t = t.replace(f"@@{k}@@", v)
 assert "@@" not in t, re.findall(r"@@\w+@@", t)
